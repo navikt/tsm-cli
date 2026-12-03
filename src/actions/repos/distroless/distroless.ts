@@ -21,8 +21,8 @@ export async function printDistrolessDigest(type: string): Promise<void> {
         )
     }
 
-    const { digest } = await getLatestDigestHash(type)
-    process.stdout.write(`${digest}\n`)
+    const { digest, image } = await getLatestDigestHash(type)
+    process.stdout.write(`image:  ${image}@${digest}\ndigest: ${digest}\n`)
 }
 
 export async function updateDistroless(type: string): Promise<void> {
