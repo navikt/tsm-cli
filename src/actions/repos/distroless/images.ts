@@ -1,6 +1,6 @@
 import { $ } from 'bun'
 
-export const distrolessBumpTypes = ['java21', 'java25', 'node24'] as const
+export const distrolessBumpTypes = ['java21', 'java25', 'node26'] as const
 
 export type DistrolessBumpTypes = (typeof distrolessBumpTypes)[number]
 
@@ -29,7 +29,7 @@ function typeToImage(type: DistrolessBumpTypes): string {
             return 'gcr.io/distroless/java21-debian12'
         case 'java25':
             return 'gcr.io/distroless/java25-debian13'
-        case 'node24':
-            return 'gcr.io/distroless/nodejs24-debian13'
+        case 'node26':
+            return 'gcr.io/distroless/nodejs26-debian13'
     }
 }

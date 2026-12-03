@@ -87,6 +87,7 @@ Vil du heller installere det selv, skriver `tsm completion` scriptet til stdout.
 * `commits` - get the last commits for every repo in the team
 * `prs` - get all open pull requests
 * `repos` - get all repos
+* `distroless` - update distroless digests across repos, or print the latest digest
 * `vulns` - get all vulnerabilities for the team (Github)
 * `builds` - checks all repos for failing builds (on main)
 * `git` - keep our repos in sync, ex: tsm git sync

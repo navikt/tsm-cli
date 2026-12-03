@@ -22,7 +22,8 @@ import { open } from './actions/open.ts'
 import { openPrs } from './actions/prs.ts'
 import { getRepoMainBranch } from './actions/repo-metadata.ts'
 import { queryForRelevantRepos } from './actions/repo-query.ts'
-import { updateDistroless } from './actions/repos/distroless/distroless.ts'
+import { printDistrolessDigest, updateDistroless } from './actions/repos/distroless/distroless.ts'
+import { distrolessBumpTypes } from './actions/repos/distroless/images.ts'
 import { getRepos } from './actions/repos/repos.ts'
 import { syncRepoSettings } from './actions/repos/settings/sync.ts'
 import { addToIgnoreList, deleteFromIgnoreList, getIgnoreList } from './actions/search/ignore-list.ts'
@@ -133,6 +134,38 @@ export const getYargsParser = (argv: string[]): Argv =>
                 }
 
                 return args.query ? queryForRelevantRepos(args.query) : getRepos()
+            },
+        )
+        .command(
+            'distroless',
+            'update distroless digests across repos, or print the latest digest',
+            (yargs) =>
+                yargs
+                    .option('update', {
+                        type: 'string',
+                        choices: distrolessBumpTypes,
+                        conflicts: 'digest',
+                        describe: 'update all repos using this distroless image to the newest digest',
+                    })
+                    .option('digest', {
+                        type: 'string',
+                        choices: distrolessBumpTypes,
+                        conflicts: 'update',
+                        describe: 'print the newest digest for this distroless image',
+                    })
+                    .check((args) => {
+                        if (args.update == null && args.digest == null) {
+                            throw new Error('Provide either --update=<type> or --digest=<type>')
+                        }
+                        return true
+                    }),
+            async (args) => {
+                if (args.digest != null) {
+                    return printDistrolessDigest(args.digest)
+                }
+                if (args.update != null) {
+                    return updateDistroless(args.update)
+                }
             },
         )
         .command(

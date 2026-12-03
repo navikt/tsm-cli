@@ -14,6 +14,17 @@ import { DistrolessBumpTypes, distrolessBumpTypes, getLatestDigestHash } from '.
 
 const COMMIT_MESSAGE = 'automated: update distroless with newest digest'
 
+export async function printDistrolessDigest(type: string): Promise<void> {
+    if (!isDistrolessBumpType(type)) {
+        throw new Error(
+            `Unknown distroless type: "${type || 'empty'}", must be one of: ${distrolessBumpTypes.join(', ')}`,
+        )
+    }
+
+    const { digest } = await getLatestDigestHash(type)
+    process.stdout.write(`${digest}\n`)
+}
+
 export async function updateDistroless(type: string): Promise<void> {
     if (!isDistrolessBumpType(type)) {
         throw new Error(
@@ -21,7 +32,7 @@ export async function updateDistroless(type: string): Promise<void> {
         )
     }
 
-    await tuiSession(chalk.bgCyan(chalk.black(` tsm repos --update-distroless ${type} `)), async () => {
+    await tuiSession(chalk.bgCyan(chalk.black(` tsm distroless --update=${type} `)), async () => {
         const team = await getTeam()
 
         const repos = await withSpinner(
